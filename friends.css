@@ -1,0 +1,339 @@
+.sidebar-item.active[data-page="friends"] {
+    border-color: rgba(0, 217, 238, .22);
+    background: rgba(0, 217, 238, .12);
+    color: #00d9ee;
+}
+
+.friends-page {
+    --friends-accent: #00d9ee;
+    --friends-accent-soft: rgba(0, 217, 238, .12);
+    color: var(--text-primary);
+}
+
+.friends-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 22px;
+    margin-bottom: 24px;
+}
+
+.friends-heading .section-label {
+    color: var(--friends-accent);
+}
+
+.friends-heading h1 {
+    margin: 5px 0 7px;
+    font-size: clamp(26px, 3vw, 34px);
+}
+
+.friends-heading p,
+.friends-panel-copy p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.friends-search-wrap {
+    width: min(320px, 100%);
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background: var(--bg-surface);
+    color: var(--friends-accent);
+}
+
+.friends-search-wrap:focus-within,
+.friends-add-form:focus-within {
+    border-color: var(--friends-accent);
+    box-shadow: 0 0 0 3px var(--friends-accent-soft);
+}
+
+.friends-search-wrap input,
+.friends-add-form input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+}
+
+.friends-search-wrap input::placeholder,
+.friends-add-form input::placeholder {
+    color: var(--text-muted);
+}
+
+.friends-add-panel {
+    padding: 19px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--friends-accent-soft), transparent 58%), var(--bg-surface);
+}
+
+.friends-panel-copy {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.friends-panel-icon,
+.friends-empty-mark {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--friends-accent-soft);
+    color: var(--friends-accent);
+    font-size: 18px;
+}
+
+.friends-panel-copy h2 {
+    margin: 0 0 5px;
+    font-size: 15px;
+}
+
+.friends-panel-copy p {
+    font-size: 11px;
+}
+
+.friends-add-form {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 5px 4px 13px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background: var(--bg-card);
+}
+
+.friends-add-form input {
+    padding: 0 4px;
+    font-size: 12px;
+}
+
+.friends-add-form .btn {
+    min-height: 34px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 13px;
+}
+
+.friends-add-form .btn:disabled {
+    cursor: wait;
+    opacity: .65;
+}
+
+.friends-feedback {
+    min-height: 16px;
+    margin: 9px 2px 0;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.friends-feedback.is-success { color: #43e6a3; }
+.friends-feedback.is-error { color: #ff777e; }
+
+.friends-tabs {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 23px 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.friends-tab {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 11px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color .18s, background .18s, border-color .18s;
+}
+
+.friends-tab:hover { color: var(--text-primary); background: var(--bg-card); }
+.friends-tab.active { color: var(--friends-accent); border-color: rgba(0, 217, 238, .22); background: var(--friends-accent-soft); }
+
+.friends-tab span {
+    min-width: 19px;
+    padding: 2px 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .07);
+    color: inherit;
+    font-size: 9px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.friends-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.friends-row {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    background: var(--bg-surface);
+    transition: border-color .18s, transform .18s;
+}
+
+.friends-row:hover { border-color: rgba(0, 217, 238, .32); transform: translateY(-1px); }
+
+.friends-avatar {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background: var(--bg-card);
+    color: var(--friends-accent);
+    font-size: 14px;
+    font-weight: 800;
+    image-rendering: pixelated;
+}
+
+img.friends-avatar { object-fit: cover; }
+
+.friends-person {
+    min-width: 0;
+    flex: 1;
+}
+
+.friends-person strong {
+    display: block;
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.friends-presence {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 5px;
+    color: var(--text-muted);
+    font-size: 10px;
+}
+
+.friends-presence::before {
+    width: 6px;
+    height: 6px;
+    content: "";
+    border-radius: 50%;
+    background: #777f8d;
+}
+
+.friends-presence.online::before { background: #43e6a3; box-shadow: 0 0 8px rgba(67, 230, 163, .45); }
+.friends-presence.ingame::before { background: var(--friends-accent); box-shadow: 0 0 8px rgba(0, 217, 238, .4); }
+.friends-presence.pending::before { background: #f0b858; }
+.friends-presence.blocked::before { background: #ff777e; }
+
+.friends-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.friends-action {
+    min-height: 30px;
+    padding: 0 9px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 7px;
+    background: var(--bg-card);
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color .16s, border-color .16s, background .16s;
+}
+
+.friends-action:hover { border-color: var(--friends-accent); color: var(--friends-accent); }
+.friends-action.primary { border-color: rgba(0, 217, 238, .32); background: var(--friends-accent-soft); color: var(--friends-accent); }
+.friends-action.danger:hover { border-color: rgba(255, 119, 126, .5); color: #ff777e; }
+
+.friends-empty {
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 28px;
+    border: 1px dashed var(--border-subtle);
+    border-radius: 13px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.friends-empty-mark { margin-bottom: 3px; }
+.friends-empty strong { color: var(--text-primary); font-size: 13px; }
+.friends-empty p { max-width: 390px; margin: 0; font-size: 11px; line-height: 1.6; }
+
+.friends-toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 999999;
+    max-width: min(360px, calc(100vw - 32px));
+    padding: 12px 16px;
+    border: 1px solid rgba(0, 217, 238, .28);
+    border-radius: 11px;
+    background: rgba(9, 20, 27, .96);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+    color: #dffbff;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity .18s, transform .18s;
+}
+
+.friends-toast.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 720px) {
+    .friends-header { align-items: stretch; flex-direction: column; }
+    .friends-search-wrap { width: auto; }
+    .friends-row { align-items: flex-start; flex-wrap: wrap; }
+    .friends-actions { width: 100%; padding-left: 53px; justify-content: flex-start; }
+}
+
+@media (max-width: 460px) {
+    .friends-add-panel { padding: 14px; }
+    .friends-add-form { align-items: stretch; flex-direction: column; padding: 10px; }
+    .friends-add-form input { min-height: 34px; }
+    .friends-tabs { gap: 2px; overflow-x: auto; }
+    .friends-tab { flex: 0 0 auto; padding: 0 8px; }
+}

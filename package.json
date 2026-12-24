@@ -1,0 +1,72 @@
+{
+  "name": "kailauncher",
+  "version": "1.0.3",
+  "description": "KaiLauncher Official Release - Minecraft Java Edition",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis",
+    "build:dir": "electron-builder --win dir"
+  },
+  "keywords": [
+    "minecraft",
+    "launcher",
+    "beta"
+  ],
+  "author": "Kai Studios",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@azure/msal-node": "^7.2.4",
+    "electron-updater": "^6.3.9",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.kaistudios.kailauncher",
+    "productName": "KaiLauncher",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/.cache/**",
+      "!release/**"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/kaiclient",
+        "to": "kaiclient"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/logo.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "KaiLauncher",
+      "artifactName": "KaiLauncher-Setup-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "kaistudios709",
+        "repo": "KaiLauncher"
+      }
+    ]
+  }
+}

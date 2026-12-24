@@ -1,0 +1,729 @@
+/* =========================================================
+   KAILAUNCHER — SIDEBAR SESSION CARD + TIP OF THE DAY
+   Fills the space between SOCIAL and the account footer with
+   real library stats and a rotating launcher tip.
+   ========================================================= */
+
+.sidebar-session-section {
+    margin-top: 22px;
+    min-width: 0;
+}
+
+.sidebar-session-section .sidebar-heading {
+    margin-bottom: 9px;
+}
+
+.sidebar-session-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 15px;
+    background:
+        linear-gradient(
+            158deg,
+            color-mix(in srgb, var(--bg-card) 86%, var(--accent) 14%) 0%,
+            var(--bg-card) 44%,
+            var(--bg-surface) 100%
+        );
+    box-shadow:
+        inset 0 1px 0 color-mix(in srgb, #ffffff 7%, transparent),
+        0 12px 26px -20px rgba(0, 0, 0, 0.7);
+}
+
+.sidebar-session-card::before {
+    content: "";
+    position: absolute;
+    top: -44px;
+    right: -38px;
+    z-index: 0;
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--accent) 26%, transparent) 0%,
+        color-mix(in srgb, var(--accent) 8%, transparent) 42%,
+        transparent 70%
+    );
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.sidebar-session-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Live launcher state ---------- */
+.sidebar-session-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    margin-bottom: 6px;
+}
+
+.sidebar-session-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 4px 8px 4px 7px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg-surface) 76%, transparent);
+    color: var(--text-primary);
+    font-size: 8px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.sidebar-session-live-dot {
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent),
+        0 0 8px color-mix(in srgb, var(--accent) 55%, transparent);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sidebar-session-live.is-launching .sidebar-session-live-dot,
+.sidebar-session-live.is-stopping .sidebar-session-live-dot {
+    background: #fbbf24;
+    box-shadow:
+        0 0 0 3px rgba(251, 191, 36, 0.18),
+        0 0 8px rgba(251, 191, 36, 0.55);
+    animation: sidebarSessionPulse 1.1s ease-in-out infinite;
+}
+
+.sidebar-session-live.is-running .sidebar-session-live-dot {
+    background: #4ade80;
+    box-shadow:
+        0 0 0 3px rgba(74, 222, 128, 0.18),
+        0 0 8px rgba(74, 222, 128, 0.55);
+    animation: sidebarSessionPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes sidebarSessionPulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.88); }
+    50% { opacity: 1; transform: scale(1.12); }
+}
+
+.sidebar-session-version {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-muted);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* ---------- Active profile (button -> quick switcher) ---------- */
+.sidebar-session-profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: calc(100% + 8px);
+    min-width: 0;
+    margin: 0 -4px;
+    padding: 5px 4px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.16s ease;
+}
+
+.sidebar-session-profile:hover {
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.sidebar-session-profile:active {
+    background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+
+.sidebar-session-profile:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.sidebar-session-profile-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border-subtle));
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--accent) 13%, var(--bg-surface));
+    color: var(--accent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 8%, transparent);
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.sidebar-session-profile:hover .sidebar-session-profile-icon {
+    border-color: color-mix(in srgb, var(--accent) 44%, var(--border-subtle));
+    background: color-mix(in srgb, var(--accent) 17%, var(--bg-surface));
+}
+
+.sidebar-session-profile-icon .ki {
+    width: 16px;
+    height: 16px;
+}
+
+.sidebar-session-profile-switch {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--bg-surface) 70%, transparent);
+    color: var(--text-muted);
+    transition: transform 0.18s ease, color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.sidebar-session-profile-switch .ki {
+    width: 10px;
+    height: 10px;
+}
+
+.sidebar-session-profile:hover .sidebar-session-profile-switch {
+    border-color: color-mix(in srgb, var(--accent) 36%, var(--border-subtle));
+    color: var(--accent);
+}
+
+.sidebar-session-profile[aria-expanded="true"] .sidebar-session-profile-switch {
+    border-color: color-mix(in srgb, var(--accent) 46%, var(--border-subtle));
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg-surface));
+    color: var(--accent);
+    transform: rotate(180deg);
+}
+
+.sidebar-session-profile-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.sidebar-session-profile-label {
+    color: var(--text-muted);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+#sidebarSessionProfileName {
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#sidebarSessionProfileMeta {
+    overflow: hidden;
+    color: var(--text-muted);
+    font-size: 9.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---------- Stats ---------- */
+.sidebar-session-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 6px;
+}
+
+.sidebar-session-stat {
+    min-width: 0;
+    padding: 7px 9px 6px;
+    border: 1px solid color-mix(in srgb, var(--border-subtle) 82%, transparent);
+    border-radius: 11px;
+    background: color-mix(in srgb, var(--bg-surface) 72%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 4%, transparent);
+}
+
+.sidebar-session-stat strong {
+    display: block;
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-session-stat span {
+    display: block;
+    margin-top: 3px;
+    overflow: hidden;
+    color: var(--text-muted);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.sidebar-session-stat-wide {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    background:
+        linear-gradient(
+            100deg,
+            color-mix(in srgb, var(--accent) 8%, var(--bg-surface)) 0%,
+            color-mix(in srgb, var(--bg-surface) 76%, transparent) 100%
+        );
+}
+
+.sidebar-session-stat-wide span {
+    margin-top: 0;
+    color: var(--text-muted);
+}
+
+.sidebar-session-stat-wide strong {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Profile quick-switcher popover (appended to body) ---------- */
+.sidebar-profile-switcher {
+    position: fixed;
+    z-index: 10010;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border-subtle));
+    border-radius: 14px;
+    background:
+        linear-gradient(
+            160deg,
+            color-mix(in srgb, var(--bg-card) 88%, var(--accent) 12%) 0%,
+            var(--bg-card) 46%,
+            var(--bg-surface) 100%
+        );
+    box-shadow:
+        0 26px 60px -20px rgba(0, 0, 0, 0.82),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    color: var(--text-primary);
+    animation: sidebarSwitcherIn 0.17s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-profile-switcher[hidden] {
+    display: none !important;
+}
+
+.sidebar-profile-switcher-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 10px 12px 8px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 80%, transparent);
+    color: var(--text-muted);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 0.11em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.sidebar-profile-switcher-count {
+    flex-shrink: 0;
+    color: var(--accent);
+    font-size: 7.5px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.sidebar-profile-switcher-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-height: 0;
+    padding: 5px 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.sidebar-profile-switcher-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-profile-switcher-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text-muted) 26%, transparent);
+}
+
+.sidebar-profile-switcher-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-profile-switcher-row {
+    display: flex;
+    align-items: stretch;
+    gap: 3px;
+    min-width: 0;
+    padding: 2px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.sidebar-profile-switcher-row:hover {
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.sidebar-profile-switcher-row.is-active {
+    border-color: color-mix(in srgb, var(--accent) 26%, transparent);
+    background:
+        linear-gradient(
+            105deg,
+            color-mix(in srgb, var(--accent) 13%, transparent) 0%,
+            color-mix(in srgb, var(--accent) 4%, transparent) 100%
+        );
+}
+
+.sidebar-profile-switcher-select {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    padding: 6px 6px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sidebar-profile-switcher-select:focus-visible,
+.sidebar-profile-switcher-launch:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+}
+
+.sidebar-profile-switcher-icon {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border-subtle));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--accent) 9%, var(--bg-surface));
+    color: var(--accent);
+}
+
+.sidebar-profile-switcher-icon img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+    display: block;
+}
+
+.sidebar-profile-switcher-icon .ki {
+    width: 13px;
+    height: 13px;
+}
+
+.sidebar-profile-switcher-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar-profile-switcher-text strong {
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: 11px;
+    font-weight: 760;
+    letter-spacing: -0.005em;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-profile-switcher-text small {
+    overflow: hidden;
+    color: var(--text-muted);
+    font-size: 8.5px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-profile-switcher-current {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    opacity: 0;
+}
+
+.sidebar-profile-switcher-row.is-active .sidebar-profile-switcher-current {
+    opacity: 1;
+}
+
+.sidebar-profile-switcher-launch {
+    display: grid;
+    place-items: center;
+    align-self: center;
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    padding: 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--bg-surface) 72%, transparent);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, transform 0.14s ease;
+}
+
+.sidebar-profile-switcher-launch .ki {
+    width: 10px;
+    height: 10px;
+}
+
+.sidebar-profile-switcher-launch:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--accent) 46%, var(--border-subtle));
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg-surface));
+    color: var(--accent);
+    transform: translateY(-1px);
+}
+
+.sidebar-profile-switcher-launch:disabled {
+    opacity: 0.34;
+    cursor: not-allowed;
+}
+
+.sidebar-profile-switcher-empty {
+    padding: 16px 10px;
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.sidebar-profile-switcher-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 7px 12px 8px;
+    border-top: 1px solid color-mix(in srgb, var(--border-subtle) 80%, transparent);
+    background: color-mix(in srgb, var(--bg-surface) 46%, transparent);
+    color: var(--text-muted);
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+}
+
+@keyframes sidebarSwitcherIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ---------- Tip of the day ---------- */
+.sidebar-session-tip {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    margin-top: 10px;
+    padding: 9px 10px 10px;
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border-subtle));
+    border-radius: 12px;
+    background:
+        linear-gradient(
+            145deg,
+            color-mix(in srgb, var(--accent) 11%, var(--bg-surface)) 0%,
+            color-mix(in srgb, var(--bg-surface) 88%, var(--bg-card)) 100%
+        );
+}
+
+.sidebar-session-tip-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    min-width: 0;
+}
+
+.sidebar-session-tip-badge {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent);
+}
+
+.sidebar-session-tip-badge .ki {
+    width: 11px;
+    height: 11px;
+}
+
+.sidebar-session-tip-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--accent);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.sidebar-session-tip-next {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    margin: -3px -4px -3px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.sidebar-session-tip-next .ki {
+    width: 11px;
+    height: 11px;
+}
+
+.sidebar-session-tip-next:hover {
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    transform: rotate(45deg);
+}
+
+.sidebar-session-tip-next:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.sidebar-session-tip-text {
+    margin: 0;
+    color: color-mix(in srgb, var(--text-primary) 88%, var(--text-muted));
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+    .sidebar-session-section {
+        margin-top: 18px;
+    }
+
+    .sidebar-session-card {
+        padding: 10px;
+        border-radius: 13px;
+    }
+
+    .sidebar-session-tip {
+        display: none;
+    }
+
+    .sidebar-session-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-height: 640px) {
+    .sidebar-session-section {
+        margin-top: 16px;
+    }
+
+    .sidebar-session-tip {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-session-live-dot {
+        animation: none !important;
+    }
+
+    .sidebar-session-tip-next,
+    .sidebar-session-profile,
+    .sidebar-session-profile-switch,
+    .sidebar-session-profile-icon,
+    .sidebar-profile-switcher-row,
+    .sidebar-profile-switcher-launch {
+        transition: none;
+    }
+
+    .sidebar-profile-switcher {
+        animation: none;
+    }
+}

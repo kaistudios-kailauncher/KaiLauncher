@@ -1,0 +1,103 @@
+/* =========================================================
+   KaiLauncher — profile Mods modal
+   Scoped styles so global `input` rules in styles.css / kai-pro.css
+   cannot stretch the row checkbox or crush the filename.
+   ========================================================= */
+
+.kai-mods-note {
+    flex: 0 0 auto;
+}
+
+.kai-mods-toolbar {
+    display: flex;
+    gap: 10px;
+    flex: 0 0 auto;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.kai-mods-updates {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+.kai-mod-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding-right: 2px;
+}
+
+.kai-mod-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 14px;
+    min-height: 56px;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    min-width: 0;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .04);
+}
+
+/* High-specificity override for the global `input { width: 100%; ... }`
+   rules in styles.css and kai-pro.css. */
+.kai-mod-row input.kai-mod-check[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    min-height: 18px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 4px;
+    accent-color: var(--accent, #7bd88f);
+    cursor: pointer;
+    box-shadow: none;
+    appearance: auto;
+    -webkit-appearance: auto;
+}
+
+.kai-mod-row input.kai-mod-check[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--accent, #7bd88f);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.kai-mod-icon {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+    display: block;
+    background: rgba(255, 255, 255, .06);
+}
+
+.kai-mod-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.kai-mod-size {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    color: var(--muted, #aaa);
+}
+
+.kai-mod-delete {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}

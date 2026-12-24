@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Electron build output and installers
+release/
+dist/
+out/
+*.blockmap
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and local state
+*.log
+x.state
+
+# Local backups
+/index.html.skins-backup
+/main.js.skin-backup
+*.backup
+*.bak
+
+# Promotional media is not part of the launcher source by default
+/promo/

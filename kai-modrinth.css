@@ -1,0 +1,15 @@
+/* Modrinth page: "Install to" profile row */
+.modrinth-target-row {
+    grid-template-columns: auto minmax(180px, 1fr);
+    margin-top: 10px;
+}
+
+.modrinth-target-hint {
+    margin: 8px 2px 0;
+    font-size: 12px;
+    color: var(--text-secondary, #aaa);
+}
+
+.modrinth-target-hint.warn {
+    color: #ffb454;
+}

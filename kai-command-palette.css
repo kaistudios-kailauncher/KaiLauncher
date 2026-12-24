@@ -1,0 +1,409 @@
+/* =========================================================
+   KAILAUNCHER — COMMAND PALETTE (Ctrl+K)
+   Dawn-style glass overlay layered above launcher tools.
+   ========================================================= */
+
+.kai-cmdk-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 11vh 18px 24px;
+    background: rgba(4, 5, 9, 0.58);
+    backdrop-filter: blur(10px) saturate(125%);
+    -webkit-backdrop-filter: blur(10px) saturate(125%);
+    animation: kaiCmdkFade 0.16s ease-out;
+}
+
+.kai-cmdk-overlay[hidden] {
+    display: none !important;
+}
+
+.kai-cmdk-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(620px, 100%);
+    max-height: min(560px, 74vh);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--accent, #ffffff) 17%, var(--border-subtle, rgba(255, 255, 255, 0.12)));
+    border-radius: 18px;
+    background:
+        linear-gradient(
+            158deg,
+            color-mix(in srgb, var(--bg-card, #18181c) 86%, var(--accent, #ffffff) 14%) 0%,
+            var(--bg-card, #18181c) 44%,
+            var(--bg-surface, #121215) 100%
+        );
+    box-shadow:
+        0 36px 90px -24px rgba(0, 0, 0, 0.82),
+        0 0 0 1px rgba(255, 255, 255, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    color: var(--text-primary, #ffffff);
+    animation: kaiCmdkIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kai-cmdk-panel::before {
+    content: "";
+    position: absolute;
+    top: -90px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--accent, #ffffff) 17%, transparent) 0%,
+        transparent 68%
+    );
+    opacity: 0.75;
+    pointer-events: none;
+}
+
+.kai-cmdk-search {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+    padding: 14px 16px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border-subtle, rgba(255, 255, 255, 0.12)) 82%, transparent);
+}
+
+.kai-cmdk-search-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border: 1px solid color-mix(in srgb, var(--accent, #ffffff) 24%, var(--border-subtle, rgba(255, 255, 255, 0.12)));
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--accent, #ffffff) 12%, var(--bg-surface, #121215));
+    color: var(--accent, #ffffff);
+}
+
+.kai-cmdk-search-icon .ki {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.16s ease;
+}
+
+.kai-cmdk-search:focus-within .kai-cmdk-search-icon {
+    border-color: color-mix(in srgb, var(--accent, #ffffff) 52%, var(--border-subtle, rgba(255, 255, 255, 0.12)));
+    background: color-mix(in srgb, var(--accent, #ffffff) 20%, var(--bg-surface, #121215));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #ffffff) 10%, transparent);
+}
+
+.kai-cmdk-search:focus-within .kai-cmdk-search-icon .ki {
+    transform: scale(1.06);
+}
+
+.kai-cmdk-input {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text-primary, #ffffff);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* The whole palette is the focused surface; avoid the global input focus ring. */
+.kai-cmdk-input:focus,
+.kai-cmdk-input:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+.kai-cmdk-input::placeholder {
+    color: color-mix(in srgb, var(--text-muted, #a1a1aa) 86%, transparent);
+    font-weight: 500;
+}
+
+.kai-cmdk-esc,
+.kai-cmdk-hints kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--bg-surface, #121215) 78%, transparent);
+    color: var(--text-muted, #a1a1aa);
+    font-family: inherit;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1;
+}
+
+.kai-cmdk-esc {
+    flex-shrink: 0;
+}
+
+.kai-cmdk-list {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-height: 0;
+    padding: 7px 8px 9px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.kai-cmdk-list::-webkit-scrollbar {
+    width: 7px;
+}
+
+.kai-cmdk-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text-muted, #a1a1aa) 24%, transparent);
+}
+
+.kai-cmdk-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.kai-cmdk-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--text-primary, #ffffff);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+}
+
+.kai-cmdk-item:hover {
+    background: color-mix(in srgb, var(--accent, #ffffff) 6%, transparent);
+}
+
+.kai-cmdk-item.is-active {
+    border-color: color-mix(in srgb, var(--accent, #ffffff) 26%, transparent);
+    background:
+        linear-gradient(
+            100deg,
+            color-mix(in srgb, var(--accent, #ffffff) 15%, transparent) 0%,
+            color-mix(in srgb, var(--accent, #ffffff) 6%, transparent) 100%
+        );
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.kai-cmdk-item-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border: 1px solid color-mix(in srgb, var(--accent, #ffffff) 20%, var(--border-subtle, rgba(255, 255, 255, 0.12)));
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--accent, #ffffff) 9%, var(--bg-surface, #121215));
+    color: var(--accent, #ffffff);
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.kai-cmdk-item.is-active .kai-cmdk-item-icon {
+    border-color: color-mix(in srgb, var(--accent, #ffffff) 46%, var(--border-subtle, rgba(255, 255, 255, 0.12)));
+    background: color-mix(in srgb, var(--accent, #ffffff) 17%, var(--bg-surface, #121215));
+}
+
+.kai-cmdk-item-icon .ki {
+    width: 13px;
+    height: 13px;
+}
+
+.kai-cmdk-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.kai-cmdk-item-label {
+    overflow: hidden;
+    color: var(--text-primary, #ffffff);
+    font-size: 12.5px;
+    font-weight: 750;
+    letter-spacing: -0.005em;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kai-cmdk-item-subtitle {
+    overflow: hidden;
+    color: var(--text-muted, #a1a1aa);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kai-cmdk-item-tag {
+    flex-shrink: 0;
+    padding: 3px 7px;
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg-surface, #121215) 66%, transparent);
+    color: var(--text-muted, #a1a1aa);
+    font-size: 7.5px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.kai-cmdk-item.is-active .kai-cmdk-item-tag {
+    border-color: color-mix(in srgb, var(--accent, #ffffff) 32%, var(--border-subtle, rgba(255, 255, 255, 0.12)));
+    color: var(--accent, #ffffff);
+}
+
+.kai-cmdk-empty {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 34px 22px 38px;
+    text-align: center;
+}
+
+.kai-cmdk-empty[hidden] {
+    display: none;
+}
+
+.kai-cmdk-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 2px;
+    border: 1px solid color-mix(in srgb, var(--accent, #ffffff) 20%, var(--border-subtle, rgba(255, 255, 255, 0.12)));
+    border-radius: 13px;
+    background: color-mix(in srgb, var(--accent, #ffffff) 8%, var(--bg-surface, #121215));
+    color: var(--accent, #ffffff);
+}
+
+.kai-cmdk-empty-icon .ki {
+    width: 17px;
+    height: 17px;
+}
+
+.kai-cmdk-empty strong {
+    color: var(--text-primary, #ffffff);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.kai-cmdk-empty p {
+    max-width: 330px;
+    margin: 0;
+    color: var(--text-muted, #a1a1aa);
+    font-size: 10.5px;
+    line-height: 1.5;
+}
+
+.kai-cmdk-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 8px 13px 9px;
+    border-top: 1px solid color-mix(in srgb, var(--border-subtle, rgba(255, 255, 255, 0.12)) 82%, transparent);
+    background: color-mix(in srgb, var(--bg-surface, #121215) 46%, transparent);
+}
+
+.kai-cmdk-hints {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text-muted, #a1a1aa);
+    font-size: 9px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.kai-cmdk-hints span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.kai-cmdk-hints kbd + kbd {
+    margin-left: 1px;
+}
+
+.kai-cmdk-count {
+    flex-shrink: 0;
+    color: var(--text-muted, #a1a1aa);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+@keyframes kaiCmdkFade {
+    from { opacity: 0; }
+}
+
+@keyframes kaiCmdkIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 720px) {
+    .kai-cmdk-overlay {
+        padding: 8vh 10px 16px;
+    }
+
+    .kai-cmdk-hints span:nth-child(2) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kai-cmdk-overlay,
+    .kai-cmdk-panel {
+        animation: none;
+    }
+
+    .kai-cmdk-item,
+    .kai-cmdk-item-icon {
+        transition: none;
+    }
+}

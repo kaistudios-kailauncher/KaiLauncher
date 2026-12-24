@@ -1,0 +1,278 @@
+/*
+• KaiLauncher — Theme override layer
+• Loaded after kai-pro.css and kai-icons.css using theme CSS variables.
+*/
+
+:root {
+    --rail-w: 84px;
+    --k-ease: cubic-bezier(.2, .85, .25, 1);
+    --k-pop: cubic-bezier(.2, .9, .3, 1.05);
+}
+
+::selection { background: var(--glow); color: var(--text); }
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+/* ---------- Scrollbars ---------- */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--text) 16%, transparent);
+    border: 3px solid transparent;
+    background-clip: content-box;
+    border-radius: 99px;
+}
+*::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--accent) 55%, transparent);
+    background-clip: content-box;
+}
+
+/* ---------- Titlebar + window controls ---------- */
+.titlebar { height: 44px; min-height: 44px; padding: 0 0 0 16px; }
+.titlebar-link { font-size: 12px; }
+
+.window-controls { align-self: stretch; display: flex; align-items: stretch; gap: 0; }
+.window-controls button {
+    width: 46px;
+    height: auto;
+    border-radius: 0;
+    display: grid;
+    place-items: center;
+    font-size: 0;
+    color: var(--muted);
+    transition: background .15s, color .15s;
+}
+.window-controls .ki { width: 14px; height: 14px; }
+.window-controls button:hover { background: var(--tile); color: var(--text); }
+.window-controls .close-window:hover { background: #e5484d; color: #fff; }
+
+/* ---------- Icon rail (icon + label, Lunar style) ---------- */
+.workspace { grid-template-columns: var(--rail-w) 248px minmax(0, 1fr); }
+
+.icon-rail { padding: 14px 0; align-items: center; }
+.rail-top, .rail-bottom { align-items: center; gap: 6px; }
+
+.rail-button {
+    width: 64px;
+    height: 60px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0;
+    color: var(--muted);
+}
+.rail-button > span { display: grid; place-items: center; font-size: 0; line-height: 0; }
+.rail-button .ki { width: 22px; height: 22px; transition: transform .25s var(--k-pop); }
+.rail-button:hover .ki { transform: scale(1.12); }
+.rail-button[data-label]::after {
+    content: attr(data-label);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    line-height: 1;
+}
+.rail-button.active { color: var(--accent); }
+.rail-button.active::before { left: -10px; }
+
+#openCreateGameButton {
+    width: 46px;
+    height: 46px;
+    margin-top: 8px;
+    border-radius: 50%;
+}
+#openCreateGameButton .ki { width: 20px; height: 20px; }
+#openCreateGameButton:hover .ki { transform: rotate(90deg) scale(1.1); }
+
+/* ---------- Sidebar ---------- */
+.sidebar-item { gap: 10px; }
+.sidebar-item .ki { width: 18px; height: 18px; }
+.sidebar-heading { font-weight: 800; }
+
+/* ---------- Header actions ---------- */
+.icon-action { display: grid; place-items: center; transition: transform .2s var(--k-ease), border-color .2s, color .2s; }
+.icon-action .ki { width: 20px; height: 20px; }
+.icon-action:hover { transform: translateY(-2px); border-color: var(--glow); color: var(--accent); }
+
+/* ---------- Buttons with icons ---------- */
+.btn { gap: 8px; }
+.btn .ki { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
+.versions-back { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Icons in front of buttons whose label text is rewritten by JS */
+#launchButton::before,
+#installVersionButton::before,
+#versionsLaunchButton::before {
+    content: "";
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    margin-right: .55em;
+    vertical-align: -.2em;
+    background-color: currentColor;
+    -webkit-mask: var(--ic, none) center / contain no-repeat;
+            mask: var(--ic, none) center / contain no-repeat;
+}
+#launchButton { --ic: var(--ki-play); }
+#installVersionButton { --ic: var(--ki-download); }
+#versionsLaunchButton:not([data-state])::before { display: none; }
+#versionsLaunchButton[data-state="launch"] { --ic: var(--ki-play); }
+#versionsLaunchButton[data-state="download"] { --ic: var(--ki-download); }
+#versionsLaunchButton[data-state="busy"] { --ic: var(--ki-refresh); }
+#versionsLaunchButton[data-state="busy"]::before { animation: kSpin 1s linear infinite; }
+@keyframes kSpin { to { transform: rotate(360deg); } }
+
+/* ---------- Instance / profile cards (grid, Feather style) ---------- */
+.managed-profiles-list,
+.instances-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 14px;
+}
+.managed-profile-card,
+.instance-card { border-radius: 18px; }
+.managed-profile-card:hover,
+.instance-card:hover { border-color: var(--glow); }
+
+.profile-loader-icon .ki,
+.instance-icon .ki { width: 100%; height: 100%; color: var(--accent); }
+
+.profile-launch-button { display: inline-flex; align-items: center; gap: 7px; }
+.profile-launch-button .ki { width: 1em; height: 1em; }
+
+.kai-installed-version > .ki { width: 28px; height: 28px; color: var(--accent); }
+
+/* ---------- Hero launch panel ---------- */
+.launch-panel { border-radius: 22px; }
+.launch-button { border-radius: 16px; }
+
+/* ---------- Page icons ---------- */
+.java-icon .ki { width: 38px; height: 38px; color: var(--accent); }
+.modrinth-brand-mark { display: inline-flex; align-items: center; gap: 7px; }
+.modrinth-empty-icon .ki { width: 46px; height: 46px; opacity: .55; }
+.import-icon .ki { width: 22px; height: 22px; }
+.import-arrow .ki { width: 18px; height: 18px; }
+summary .ki { width: 16px; height: 16px; transition: transform .2s var(--k-ease); }
+details[open] > summary .ki { transform: rotate(180deg); }
+
+/* =========================================================
+   LAUNCHER TOOLS (extras.js) — polish + open animations.
+   extras.js builds these with inline styles, so they are
+   matched by their z-index.
+   ========================================================= */
+@keyframes kFade  { from { opacity: 0; } }
+@keyframes kPop   { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+@keyframes kSlide { from { opacity: 0; transform: translateX(22px); } }
+
+/* floating tools button */
+body > button[style*="z-index: 9999"] {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 16px !important;
+    border: 0 !important;
+    color: var(--accent-text) !important;
+    background: linear-gradient(135deg, var(--accent-hover), var(--accent)) !important;
+    box-shadow: 0 8px 24px var(--glow);
+    transition: transform .22s var(--k-pop), box-shadow .22s;
+}
+body > button[style*="z-index: 9999"]:hover { transform: translateY(-2px) scale(1.06); box-shadow: 0 12px 30px var(--glow); }
+body > button[style*="z-index: 9999"]:active { transform: scale(.96); }
+body > button[style*="z-index: 9999"] .ki { width: 22px; height: 22px; }
+
+/* tools menu */
+body > div[style*="z-index: 9999"] {
+    animation: kPop .22s var(--k-pop) both;
+    transform-origin: bottom right;
+    padding: 8px !important;
+    border-radius: 16px !important;
+    background: var(--glass-strong) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--shadow-2);
+    -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+}
+body > div[style*="z-index: 9999"] > button {
+    justify-content: flex-start !important;
+    min-width: 190px;
+    border: 0 !important;
+    background: transparent !important;
+    transition: background .15s, color .15s, transform .15s;
+}
+body > div[style*="z-index: 9999"] > button .ki { width: 17px; height: 17px; color: var(--accent); }
+body > div[style*="z-index: 9999"] > button:hover { background: var(--tile) !important; transform: translateX(3px); }
+
+/* popups */
+body > div[style*="z-index: 10000"] {
+    animation: kFade .18s ease both;
+    -webkit-backdrop-filter: blur(5px);
+            backdrop-filter: blur(5px);
+}
+body > div[style*="z-index: 10000"] > div {
+    animation: kPop .24s var(--k-pop) both;
+    border-radius: 20px !important;
+    background: var(--glass-strong) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--shadow-2);
+}
+
+/* toasts */
+body > div[style*="z-index: 10001"] {
+    animation: kSlide .3s var(--k-pop) both;
+    border-radius: 14px !important;
+    background: var(--glass-strong) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--shadow-2);
+}
+
+/* small buttons inside popups / toasts */
+body > div[style*="z-index: 1000"] button,
+body > div[style*="z-index: 10001"] button {
+    transition: background .15s, border-color .15s, transform .12s;
+}
+body > div[style*="z-index: 10000"] button:hover,
+body > div[style*="z-index: 10001"] button:hover { border-color: var(--glow) !important; }
+body > div[style*="z-index: 10000"] button:active,
+body > div[style*="z-index: 10001"] button:active { transform: scale(.96); }
+body > div[style*="z-index: 10000"] button .ki,
+body > div[style*="z-index: 10001"] button .ki { width: 15px; height: 15px; }
+
+@media (prefers-reduced-motion: reduce) {
+    body > div[style*="z-index"], body > div[style*="z-index"] > div, body > button[style*="z-index"] {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ---------- Profiles rail button ----------
+   profiles-manager.js creates this button. If an older copy of that file is
+   still in use (it draws a text glyph), these rules add the icon + label. */
+#profilesNavButton:not([data-label])::after {
+    content: "Profiles";
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    line-height: 1;
+}
+#profilesNavButton:not(:has(.ki)) > span::before {
+    content: "";
+    display: block;
+    width: 22px;
+    height: 22px;
+    background-color: currentColor;
+    -webkit-mask: var(--ki-grid) center / contain no-repeat;
+            mask: var(--ki-grid) center / contain no-repeat;
+}
+
+/* ---------- Tools button: not on the login screen / while starting ---------- */
+body:has(#loginScreen:not(.hidden)) > button[style*="z-index: 9999"],
+body:has(#loginScreen:not(.hidden)) > div[style*="z-index: 9999"],
+body.app-starting > button[style*="z-index: 9999"],
+body.app-starting > div[style*="z-index: 9999"] {
+    display: none !important;
+}

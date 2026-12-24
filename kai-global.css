@@ -1,0 +1,37 @@
+/* =========================================================
+   KaiLauncher — global UI hardening + profile selection state
+   Loaded last so these rules win over earlier stylesheets.
+   ========================================================= */
+
+/* No accidental text selection/copying anywhere in the launcher UI. */
+*,
+*::before,
+*::after {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+}
+
+/* Form fields stay editable/selectable. */
+input,
+textarea,
+[contenteditable="true"] {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+}
+
+/* No ghost-dragging images or links. */
+img,
+a {
+    -webkit-user-drag: none;
+}
+
+/* Selected profile card (Profiles tab) — crisp accent ring. */
+.managed-profile-card.is-selected,
+.managed-profile-card.is-selected:hover {
+    border-color: var(--accent, #ffffff) !important;
+    box-shadow: 0 0 0 2px var(--accent, #ffffff), 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+.managed-profile-card.is-selected::before {
+    opacity: 1;
+}
